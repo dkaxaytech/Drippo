@@ -2,6 +2,14 @@
 
 **Fashion OS — Super Admin Console**
 
+## Live demo (GitHub Pages)
+
+After the Actions workflow runs with Pages enabled:
+
+**https://dkaxaytech.github.io/Drippo/**
+
+Demo login: `admin@drippo.com` / `drippo123`
+
 Professional project documentation for GitHub and client handover.  
 This document is based on the current codebase only. Items that do not exist yet are marked explicitly.
 

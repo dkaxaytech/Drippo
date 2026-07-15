@@ -18,75 +18,83 @@ import { SupportPage } from '@/pages/support'
 import { ThemePage } from '@/pages/theme'
 import { UsersPage } from '@/pages/users'
 
-export const router = createBrowserRouter([
-  {
-    path: '/login',
-    element: <LoginPage />,
-  },
-  {
-    path: '/',
-    element: (
-      <RequireAuth>
-        <AppLayout />
-      </RequireAuth>
-    ),
-    children: [
-      {
-        index: true,
-        element: <DashboardPage />,
-      },
-      {
-        path: 'live-hub-map',
-        element: <LiveHubMapPage />,
-      },
-      {
-        path: 'partnerships',
-        element: <PartnershipsPage />,
-      },
-      {
-        path: 'products',
-        element: <ProductsPage />,
-      },
-      {
-        path: 'delivery',
-        element: <DeliveryPage />,
-      },
-      {
-        path: 'finance',
-        element: <FinancePage />,
-      },
-      {
-        path: 'analytics',
-        element: <AnalyticsPage />,
-      },
-      {
-        path: 'support',
-        element: <SupportPage />,
-      },
-      {
-        path: 'users',
-        element: <UsersPage />,
-      },
-      {
-        path: 'submissions',
-        element: <SubmissionsPage />,
-      },
-      {
-        path: 'settings',
-        element: <SettingsPage />,
-      },
-      {
-        path: 'profile',
-        element: <ProfilePage />,
-      },
-      {
-        path: 'theme',
-        element: <ThemePage />,
-      },
-      {
-        path: 'components',
-        element: <ComponentsPage />,
-      },
-    ],
-  },
-])
+const basename =
+  import.meta.env.BASE_URL === '/'
+    ? undefined
+    : import.meta.env.BASE_URL.replace(/\/$/, '')
+
+export const router = createBrowserRouter(
+  [
+    {
+      path: '/login',
+      element: <LoginPage />,
+    },
+    {
+      path: '/',
+      element: (
+        <RequireAuth>
+          <AppLayout />
+        </RequireAuth>
+      ),
+      children: [
+        {
+          index: true,
+          element: <DashboardPage />,
+        },
+        {
+          path: 'live-hub-map',
+          element: <LiveHubMapPage />,
+        },
+        {
+          path: 'partnerships',
+          element: <PartnershipsPage />,
+        },
+        {
+          path: 'products',
+          element: <ProductsPage />,
+        },
+        {
+          path: 'delivery',
+          element: <DeliveryPage />,
+        },
+        {
+          path: 'finance',
+          element: <FinancePage />,
+        },
+        {
+          path: 'analytics',
+          element: <AnalyticsPage />,
+        },
+        {
+          path: 'support',
+          element: <SupportPage />,
+        },
+        {
+          path: 'users',
+          element: <UsersPage />,
+        },
+        {
+          path: 'submissions',
+          element: <SubmissionsPage />,
+        },
+        {
+          path: 'settings',
+          element: <SettingsPage />,
+        },
+        {
+          path: 'profile',
+          element: <ProfilePage />,
+        },
+        {
+          path: 'theme',
+          element: <ThemePage />,
+        },
+        {
+          path: 'components',
+          element: <ComponentsPage />,
+        },
+      ],
+    },
+  ],
+  { basename },
+)
