@@ -8,7 +8,10 @@ import {
   YAxis,
 } from 'recharts'
 
-import { hubOrderTrend } from '@/lib/mock/live-hub'
+import {
+  hubOrderTrend as defaultOrderTrend,
+  type OrderTrendPoint,
+} from '@/lib/mock/live-hub'
 
 function ChartTooltip({
   active,
@@ -33,7 +36,13 @@ function ChartTooltip({
   )
 }
 
-export function HubOrderTrendChart() {
+type HubOrderTrendChartProps = {
+  data?: OrderTrendPoint[]
+}
+
+export function HubOrderTrendChart({
+  data = defaultOrderTrend,
+}: HubOrderTrendChartProps) {
   return (
     <div className="h-full rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
       <h3 className="mb-4 text-base font-bold text-slate-900">
@@ -43,7 +52,7 @@ export function HubOrderTrendChart() {
       <div className="h-[260px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
-            data={hubOrderTrend}
+            data={data}
             margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
           >
             <defs>

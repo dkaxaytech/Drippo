@@ -1,6 +1,13 @@
-import { hubAuditLog } from '@/lib/mock/live-hub'
+import {
+  hubAuditLog as defaultAuditLog,
+  type AuditLogItem,
+} from '@/lib/mock/live-hub'
 
-export function HubAuditLog() {
+type HubAuditLogProps = {
+  items?: AuditLogItem[]
+}
+
+export function HubAuditLog({ items = defaultAuditLog }: HubAuditLogProps) {
   return (
     <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
       <h3 className="mb-4 text-base font-bold text-slate-900">
@@ -8,7 +15,7 @@ export function HubAuditLog() {
       </h3>
 
       <ul className="space-y-3">
-        {hubAuditLog.map((entry) => (
+        {items.map((entry) => (
           <li
             key={entry.id}
             className="rounded-xl border border-slate-100 bg-slate-50/80 px-4 py-3"

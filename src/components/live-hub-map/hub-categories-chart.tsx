@@ -1,8 +1,17 @@
 import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts'
 
-import { hubCategories } from '@/lib/mock/live-hub'
+import {
+  hubCategories as defaultCategories,
+  type CategorySlice,
+} from '@/lib/mock/live-hub'
 
-export function HubCategoriesChart() {
+type HubCategoriesChartProps = {
+  data?: CategorySlice[]
+}
+
+export function HubCategoriesChart({
+  data = defaultCategories,
+}: HubCategoriesChartProps) {
   return (
     <div className="h-full rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
       <h3 className="mb-4 text-base font-bold text-slate-900">Top Categories</h3>
@@ -12,7 +21,7 @@ export function HubCategoriesChart() {
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
-                data={hubCategories}
+                data={data}
                 dataKey="value"
                 nameKey="name"
                 cx="50%"
@@ -22,7 +31,7 @@ export function HubCategoriesChart() {
                 paddingAngle={2}
                 strokeWidth={0}
               >
-                {hubCategories.map((entry) => (
+                {data.map((entry) => (
                   <Cell key={entry.name} fill={entry.color} />
                 ))}
               </Pie>
@@ -31,7 +40,7 @@ export function HubCategoriesChart() {
         </div>
 
         <ul className="w-full space-y-2.5 sm:w-auto sm:min-w-[140px]">
-          {hubCategories.map((category) => (
+          {data.map((category) => (
             <li
               key={category.name}
               className="flex items-center justify-between gap-4 text-sm"

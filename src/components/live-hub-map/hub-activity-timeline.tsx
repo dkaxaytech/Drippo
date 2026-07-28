@@ -1,4 +1,7 @@
-import { hubActivity } from '@/lib/mock/live-hub'
+import {
+  hubActivity as defaultActivity,
+  type ActivityItem,
+} from '@/lib/mock/live-hub'
 import { cn } from '@/lib/utils'
 
 const toneStyles = {
@@ -7,7 +10,13 @@ const toneStyles = {
   info: 'bg-sky-100 text-sky-600',
 } as const
 
-export function HubActivityTimeline() {
+type HubActivityTimelineProps = {
+  items?: ActivityItem[]
+}
+
+export function HubActivityTimeline({
+  items = defaultActivity,
+}: HubActivityTimelineProps) {
   return (
     <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
       <h3 className="mb-4 text-base font-bold text-slate-900">
@@ -15,7 +24,7 @@ export function HubActivityTimeline() {
       </h3>
 
       <ul className="space-y-4">
-        {hubActivity.map((item, index) => (
+        {items.map((item, index) => (
           <li key={item.id} className="flex gap-3">
             <div className="flex flex-col items-center">
               <span
@@ -26,7 +35,7 @@ export function HubActivityTimeline() {
               >
                 {index + 1}
               </span>
-              {index !== hubActivity.length - 1 && (
+              {index !== items.length - 1 && (
                 <span className="mt-1 w-px flex-1 bg-slate-200" />
               )}
             </div>

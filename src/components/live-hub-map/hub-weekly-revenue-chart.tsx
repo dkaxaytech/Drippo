@@ -8,7 +8,10 @@ import {
   YAxis,
 } from 'recharts'
 
-import { hubWeeklyRevenue } from '@/lib/mock/live-hub'
+import {
+  hubWeeklyRevenue as defaultWeeklyRevenue,
+  type WeeklyRevenuePoint,
+} from '@/lib/mock/live-hub'
 
 function ChartTooltip({
   active,
@@ -33,7 +36,13 @@ function ChartTooltip({
   )
 }
 
-export function HubWeeklyRevenueChart() {
+type HubWeeklyRevenueChartProps = {
+  data?: WeeklyRevenuePoint[]
+}
+
+export function HubWeeklyRevenueChart({
+  data = defaultWeeklyRevenue,
+}: HubWeeklyRevenueChartProps) {
   return (
     <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
       <h3 className="mb-4 text-base font-bold text-slate-900">
@@ -43,7 +52,7 @@ export function HubWeeklyRevenueChart() {
       <div className="h-[220px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
-            data={hubWeeklyRevenue}
+            data={data}
             margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
             barSize={32}
           >
@@ -61,11 +70,7 @@ export function HubWeeklyRevenueChart() {
             />
             <YAxis hide />
             <Tooltip content={<ChartTooltip />} />
-            <Bar
-              dataKey="revenue"
-              fill="#84cc16"
-              radius={[6, 6, 0, 0]}
-            />
+            <Bar dataKey="revenue" fill="#84cc16" radius={[6, 6, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

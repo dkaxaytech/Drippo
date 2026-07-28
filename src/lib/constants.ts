@@ -5,6 +5,7 @@ export const ROUTES = {
   login: '/login',
   dashboard: '/',
   liveHubMap: '/live-hub-map',
+  liveHubDetail: (hubId: string) => `/live-hub-map/${hubId}`,
   partnerships: '/partnerships',
   products: '/products',
   delivery: '/delivery',

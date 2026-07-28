@@ -7,6 +7,7 @@ import { ComponentsPage } from '@/pages/components'
 import { DashboardPage } from '@/pages/dashboard'
 import { DeliveryPage } from '@/pages/delivery'
 import { FinancePage } from '@/pages/finance'
+import { LiveHubDetailPage } from '@/pages/live-hub-map/detail'
 import { LiveHubMapPage } from '@/pages/live-hub-map'
 import { LoginPage } from '@/pages/login'
 import { PartnershipsPage } from '@/pages/partnerships'
@@ -44,6 +45,10 @@ export const router = createBrowserRouter(
         {
           path: 'live-hub-map',
           element: <LiveHubMapPage />,
+        },
+        {
+          path: 'live-hub-map/:hubId',
+          element: <LiveHubDetailPage />,
         },
         {
           path: 'partnerships',

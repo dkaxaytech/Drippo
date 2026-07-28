@@ -3,9 +3,15 @@ import { Link } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
 import { ROUTES } from '@/lib/constants'
-import { hubInfo } from '@/lib/mock/live-hub'
+import type { MapHub } from '@/lib/mock/live-hub'
 
-export function HubPageHeader() {
+type HubPageHeaderProps = {
+  hub: MapHub
+}
+
+export function HubPageHeader({ hub }: HubPageHeaderProps) {
+  const hubTypeLabel = hub.type === 'main' ? 'Main Hub' : 'Mini Hub'
+
   return (
     <div className="space-y-4">
       <nav className="text-sm text-slate-500">
@@ -16,7 +22,7 @@ export function HubPageHeader() {
           Live Hub Map & Performance
         </Link>
         <span className="mx-1.5 text-slate-400">›</span>
-        <span className="font-semibold text-slate-900">{hubInfo.name}</span>
+        <span className="font-semibold text-slate-900">{hub.name}</span>
       </nav>
 
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -34,7 +40,7 @@ export function HubPageHeader() {
 
           <div>
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 lg:text-[28px]">
-              {hubInfo.name}
+              {hub.name}
             </h2>
             <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-slate-500">
               <span className="inline-flex items-center gap-1.5 font-semibold text-[#65a30d]">
@@ -42,7 +48,7 @@ export function HubPageHeader() {
                 LIVE
               </span>
               <span>
-                Hub ID: {hubInfo.id} · {hubInfo.type} · {hubInfo.district}
+                Hub ID: {hub.code} · {hubTypeLabel} · {hub.district}
               </span>
             </div>
           </div>
